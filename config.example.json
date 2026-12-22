@@ -1,0 +1,25 @@
+{
+  "name": "Sam",
+  "role": "designer",
+  "team": "Acme Booking",
+  "standupName": "Daily standup",
+  "workDir": "~/code/my-project",
+  "homeDir": "~/.worklight",
+  "claudePath": "~/.local/bin/claude",
+  "desktopButtons": false,
+  "ticketBase": "https://example.atlassian.net/browse/",
+  "projects": ["APP"],
+  "people": {},
+  "sources": {
+    "jiraProjects": ["APP"],
+    "confluenceSpaces": [],
+    "chatTool": "",
+    "chatChannels": [],
+    "figmaFiles": [],
+    "githubRepos": [],
+    "meetingNotes": "",
+    "calendar": "primary",
+    "analytics": "",
+    "notesFile": ""
+  }
+}
