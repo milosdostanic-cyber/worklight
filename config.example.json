@@ -1,6 +1,9 @@
 {
+  "setupDone": true,
   "name": "Sam",
   "role": "designer",
+  "companyDomain": "example.com",
+  "personalTools": [],
   "team": "Acme Booking",
   "standupName": "Daily standup",
   "workDir": "~/code/my-project",
@@ -10,13 +13,16 @@
   "ticketBase": "https://example.atlassian.net/browse/",
   "projects": ["APP"],
   "people": {},
+  "repos": [
+    { "name": "app", "url": "https://github.com/example/app", "path": "~/code/app", "changedBy": ["developer"] },
+    { "name": "prototype", "url": "", "path": "~/code/prototype", "changedBy": ["designer"] }
+  ],
   "sources": {
     "jiraProjects": ["APP"],
     "confluenceSpaces": [],
     "chatTool": "",
     "chatChannels": [],
     "figmaFiles": [],
-    "githubRepos": [],
     "meetingNotes": "",
     "calendar": "primary",
     "analytics": "",

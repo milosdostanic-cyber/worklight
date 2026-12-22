@@ -11,6 +11,52 @@ The page shows:
 
 Each task has a **Work on this ticket** button and a **Check if done** button.
 
+## Quick start
+
+1. Check that you have what is listed in [Before you start](#before-you-start).
+2. Clone the repository into your Claude Code skills folder:
+
+   ```bash
+   git clone https://github.com/milosdostanic-cyber/worklight.git ~/.claude/skills/worklight
+   ```
+
+3. Start `claude` and type `/worklight`.
+
+The first time, Worklight sets itself up with you. After that, `/worklight` goes straight to your brief.
+
+To only look around first, type `/worklight demo`. It shows the page with made-up data and needs no tools.
+
+## First run
+
+Worklight does this once:
+
+1. Checks that Claude Code, Python 3 and Git are there.
+2. Checks which tools are already connected.
+3. Confirms your company account, then asks your name, role and which tools your team uses.
+4. Connects only the missing tools, after you agree. Then it opens each sign-in in your browser.
+5. Asks what to read: Jira projects, channels, Figma files and so on, and which repositories you work on.
+6. Tests the required tools and offers to build your first brief.
+
+Some steps stay yours: signing in, adding the Google connectors, the GitHub token and the Chrome extension. If a new tool does not load right away, Worklight asks you to restart Claude Code. Your answers are saved.
+
+To change something later, run `/worklight setup`.
+
+The first build can take a while, because Claude reads every source. Claude asks before it uses a tool for the first time.
+
+## Company accounts
+
+Worklight connects every tool with your work account, not your private one. It checks which account each tool is signed in to. If it finds a private account, it does not read from it and offers to switch. It uses a private account only when you clearly ask for it, for that one tool.
+
+## What each role can change
+
+| | Figma files | Code repositories |
+|---|---|---|
+| Designer | Yes | Only those marked for designers, for example a prototype |
+| Developer | No, read only | Those marked for developers |
+| PM and team lead | No, read only | No, read only |
+
+Claude follows these rules as instructions. They are not a technical lock. Real access is still set in Figma and GitHub.
+
 ## Before you start
 
 You need:
@@ -23,6 +69,8 @@ You need:
 
 **Worklight does not build a brief until the required tools for your role are connected.** It checks them before every build and tells you which one is missing.
 
+[The first run](#first-run) connects them with you. Use the steps below only if you want to do it yourself, or for the steps that stay yours.
+
 | Your role | Required | Recommended |
 |---|---|---|
 | Product designer | Google Calendar, Atlassian (Jira and Confluence), Figma | Slack or Discord, Granola, Google Drive, PostHog |
@@ -32,7 +80,7 @@ You need:
 
 Worklight expects Jira. It has not been tried with another task tracker.
 
-### How to connect each tool
+### How to connect each tool by hand
 
 Run the commands in your terminal, not inside a Claude Code session. `--scope user` makes the tool work in every project.
 
@@ -134,24 +182,6 @@ Claude opens Discord in your Chrome, in a new tab, and reads the channels you ch
 2. Type `/chrome` in Claude Code and choose **Reconnect extension**.
 3. Restart Chrome and Claude Code. The first setup often needs this.
 
-## Install
-
-Clone the repository into your Claude Code skills folder:
-
-```bash
-git clone https://github.com/milosdostanic-cyber/worklight.git ~/.claude/skills/worklight
-```
-
-## First run
-
-Start `claude`, then type:
-
-1. `/worklight demo` to see the page with made-up data.
-2. `/worklight setup` to add your role, your sources and your work folder.
-3. `/worklight` to build your first brief.
-
-The first build can take a while, because Claude reads every source. Claude asks before it uses a tool for the first time.
-
 ## Daily use
 
 | Command | What it does |
@@ -160,6 +190,8 @@ The first build can take a while, because Claude reads every source. Claude asks
 | `/worklight list` | Shows today's task ids |
 | `/worklight start <id>` | Reads the sources for one task, asks you a few questions, then does the work |
 | `/worklight check <id>` | Checks your tools to see if the task is done |
+| `/worklight setup` | Changes your role, tools or sources |
+| `/worklight demo` | Shows the page with made-up data |
 
 On the page, the buttons copy these commands. Paste them into Claude Code.
 
@@ -182,13 +214,14 @@ This gives the page permission to run commands on your Mac. Leave it off if you 
 - The page is a private artifact in your own claude.ai account. It holds your brief, so think before you share it.
 - Worklight only reads your tools. It writes the page and its own notes about finished tasks.
 - It reads only the channels, files and repositories you name in `setup`.
+- What Claude can change depends on your role, see [What each role can change](#what-each-role-can-change).
 
 ## What has been tested
 
 - The page was built from the sample data and checked in Chrome.
 - The product designer flow is the one the author uses, with their own version of this skill.
 - The other roles use the same page, but nobody has tried them yet.
-- A full `setup` on a second computer has not been tried yet.
+- The first run has not been tried by a new user or on a second computer yet.
 
 ## Problems
 

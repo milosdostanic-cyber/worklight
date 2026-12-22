@@ -9,7 +9,7 @@ Worklight reads the user's work tools and builds one private page: what to do to
 
 | Path | What it holds |
 |---|---|
-| this folder | `brief-prompt.md` (build rules), `template.html`, `build.py`, `sample/data.json`, `config.example.json` |
+| this folder | `onboarding.md` (first run), `brief-prompt.md` (build rules), `template.html`, `build.py`, `sample/data.json`, `config.example.json` |
 | `~/.worklight/config.json` | The user's name, role and sources |
 | `~/.worklight/data.json` | Today's brief |
 | `~/.worklight/out/` | The built page and `img/<date>/` screenshots |
@@ -26,9 +26,23 @@ Never write personal data into the skill folder. Keep it in `~/.worklight`.
 - `list`, or `start` with no id: **List**.
 - Anything else: show the modes in one short line each and ask which one.
 
-If `~/.worklight/config.json` is missing, run **Setup** before any mode except **Demo**.
+If `~/.worklight/config.json` is missing or has `"setupDone": false`, run **Setup** before any mode except **Demo**, then go on with the mode the user asked for. Otherwise do not run **Setup** or ask its questions unless the user types `setup`. In a background run, where nobody can answer, say that setup is needed and stop.
+
+## Who can change what
+
+The role in the config decides this. It holds in every mode and in every session started from a card.
+
+| What | Who may change it | Everyone else |
+|---|---|---|
+| Figma files | Designers | Reads them. A comment needs the user's OK. |
+| A repository in `repos` | The roles in its `changedBy` | Reads it. No edits, commits, pushes or pull requests. |
+| A repository that is not in `repos` | Nobody | Ask to add it in `setup` first. |
+
+If the user asks for a change their role cannot make, say so, name who can, and offer what they can do instead, for example a draft comment or a ticket. The request alone does not lift the rule. A role changes only through `setup`.
 
 ## Required connectors
+
+Read only from the user's company accounts, as `onboarding.md`, section **Company accounts only**, explains. Before every **Build**, **Check a task** and **Start a task**, check that each tool you use is signed in with `companyDomain` or is listed in `personalTools`. If not, do not read from it: say which account it is and offer to switch. In a background run, skip that tool and list it with `ok: false`.
 
 | Role (`role` in config) | Required | Recommended |
 |---|---|---|
@@ -39,17 +53,11 @@ If `~/.worklight/config.json` is missing, run **Setup** before any mode except *
 
 Team chat means Slack through its connector, or Discord. Discord has no connector here: read it in the user's own browser with Claude in Chrome, as `README.md`, section "Set up Discord", explains. To check Discord, open one configured channel link and confirm that messages show.
 
-Before **Setup** ends and before every **Build**, make one small read call to each required connector. If one is missing or needs sign-in, name it, show its step from `README.md`, section "Connect your tools", and stop. Do not build a brief with a required source missing. A recommended source that fails is listed on the page with `ok: false`.
+Before **Setup** ends and before every **Build**, make one small read call to each required connector. If one is missing or needs sign-in, name it and offer to connect it, as in `onboarding.md`, steps 4 to 6. If it stays unconnected, stop. Do not build a brief with a required source missing. A recommended source that fails is listed on the page with `ok: false`.
 
 ## Setup
 
-1. Ask with multiple-choice questions, up to 4 per call: name, role, the standup name, which optional tools the team uses.
-2. Ask in chat for: the Jira site URL and project keys, the folder where the user works (`workDir`), and the chat channels, Figma files, Confluence spaces and GitHub repositories to read. Only the sources the user names are ever read.
-   For Discord, set `chatTool` to `discord` and put the full `https://discord.com/channels/...` links in `chatChannels`.
-3. Ask if they want the desktop app buttons (macOS only). Explain that the buttons let the installed page open Terminal and run Claude Code on their Mac. Default is no.
-4. Write `~/.worklight/config.json` in the shape of `config.example.json`. Set `claudePath` from `command -v claude`, `ticketBase` to the Jira site plus `/browse/`, and `projects` to the Jira keys.
-5. Check the required connectors.
-6. Say what was saved and suggest `/worklight`.
+Read `onboarding.md` in this folder and follow every step. It asks about the user, connects the missing tools and saves `~/.worklight/config.json`.
 
 ## Demo
 
@@ -104,6 +112,8 @@ Steps:
 Context: <context>
 Sources:
 - <label>: <url>
+My role: <role>. I can change: <what, from Who can change what>. Only read: <the rest>.
+Repositories: <name, path or url, who changes it>
 
 How to work:
 1. Read the sources first. Only read. Change nothing yet.

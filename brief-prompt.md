@@ -20,7 +20,7 @@ Read only what `sources` in the config names, plus the calendar. Do not write, c
 | Team chat | Only `chatChannels`. Slack through its connector. Discord through Claude in Chrome, see below. |
 | Meeting notes | `meetingNotes` (Granola, or notes documents in Google Drive). Summaries can give a task to the wrong person, so check a surprising item twice. |
 | Figma | `figmaFiles`: open comments from other people, and frames marked Ready for Dev. |
-| GitHub | `githubRepos`: reviews requested from the user, their open pull requests, failing checks. |
+| GitHub | The repositories in `repos`: reviews requested from the user, their open pull requests, failing checks. |
 | PostHog | Only if `analytics` is set: errors and rage clicks in the last 7 days, at most 3 calls. |
 | Notes file | If `notesFile` is set, read its newest entries. |
 
@@ -31,6 +31,8 @@ A source that fails goes into `sources` with `ok: false` and a short `note`.
 Read the page's `done` collection first. Do not list a finished task again. Keep the same `id` for a task you carry over.
 
 ## 3. Order the work
+
+Never give a task or a step that asks the user to change something their role cannot change, see `SKILL.md`, **Who can change what**. Turn it into a step to ask the person who can.
 
 1. Someone is blocked by the user, or by a choice they must make today.
 2. There is a hard deadline, or the person they need leaves soon.
