@@ -11,14 +11,16 @@
   "claudePath": "~/.local/bin/claude",
   "desktopButtons": false,
   "ticketBase": "https://example.atlassian.net/browse/",
-  "projects": ["APP"],
+  "projects": ["APP", "WEB"],
+  "projectNames": { "APP": "Booking app", "WEB": "Website" },
+  "sourceProjects": {},
   "people": {},
   "repos": [
     { "name": "app", "url": "https://github.com/example/app", "path": "~/code/app", "changedBy": ["developer"] },
     { "name": "prototype", "url": "", "path": "~/code/prototype", "changedBy": ["designer"] }
   ],
   "sources": {
-    "jiraProjects": ["APP"],
+    "jiraProjects": ["APP", "WEB"],
     "confluenceSpaces": [],
     "chatTool": "",
     "chatChannels": [],

@@ -73,6 +73,11 @@ def check(data):
     for group in ('decisions', 'checks', 'later'):
         for item in data.get(group, []):
             need(item, ['id', 'title', 'what', 'you', 'more', 'when'], f'{group} {item.get("id") or item.get("title")}')
+    known = {p.get('key') for p in data.get('projects', []) if isinstance(p, dict)}
+    tagged = [c for g in ('top', 'week', 'waiting', 'decisions', 'checks', 'later') for c in data.get(g, [])]
+    for item in tagged + (data.get('strategy') or {}).get('items', []):
+        if item.get('project') and item['project'] not in known:
+            bad.append(f'project "{item["project"]}" is not in the list "projects"')
     text = (data.get('daily') or {}).get('text', '')
     if '\n\n' not in text:
         bad.append('daily.text needs a blank line between paragraphs')

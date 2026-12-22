@@ -34,8 +34,9 @@ Worklight does this once:
 2. Checks which tools are already connected.
 3. Confirms your company account, then asks your name, role and which tools your team uses.
 4. Connects only the missing tools, after you agree. Then it opens each sign-in in your browser.
-5. Asks what to read: Jira projects, channels, Figma files and so on, and which repositories you work on.
-6. Tests the required tools and offers to build your first brief.
+5. Shows your Jira projects and Confluence spaces, and you pick the ones you work on. With two or more, the page gets a project filter and every card shows its project.
+6. Asks what to read: Jira projects, channels, Figma files and so on, and which repositories you work on.
+7. Tests the required tools and offers to build your first brief.
 
 Some steps stay yours: signing in, adding the Google connectors, the GitHub token and the Chrome extension. If a new tool does not load right away, Worklight asks you to restart Claude Code. Your answers are saved.
 
@@ -230,7 +231,7 @@ This gives the page permission to run commands on your Mac. Leave it off if you 
 | "Claude can't publish" or you get a file without a link | Run `/status` and check that you use a claude.ai sign-in. Then run `/login`. |
 | A claude.ai connector is missing in `/mcp` | Check `/status`. With an API key set, connectors do not load. |
 | `data.json needs work` | Ask Claude to fix the listed fields and build again. |
-| The page says "Saved in this browser only" | The page could not use its database. Ticks stay in that browser. |
+| Ticks do not show on another device | The page could not use its database. Ticks stay in that browser. |
 | The desktop buttons only copy | Install the page as an app, or your organization does not allow it. |
 
 ## License

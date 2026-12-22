@@ -62,7 +62,8 @@
      "label": "APP-214",
      "url": "https://example.com/APP-214"
     }
-   ]
+   ],
+   "project": "APP"
   },
   {
    "id": "empty-state",
@@ -97,7 +98,8 @@
     "what": "A screen with no bookings looks broken today.",
     "why": "New users see this screen first. Jordan says some users think the app did not load. A short text and one button can fix that.",
     "do": "Draw the screen and reply to Jordan."
-   }
+   },
+   "project": "WEB"
   }
  ],
  "week": [
@@ -131,14 +133,16 @@
     "what": "Users can cancel a booking. The new steps are built.",
     "why": "Someone must check that the build matches the design before release. Small text changes are easy now and hard later.",
     "do": "Open staging, try to cancel, and write what you see."
-   }
+   },
+   "project": "APP"
   }
  ],
  "waiting": [
   {
    "who": "Priya",
    "what": "Test link for APP-214",
-   "since": "Tue"
+   "since": "Tue",
+   "project": "APP"
   }
  ],
  "away": [
@@ -154,7 +158,8 @@
    "what": "The team decided this on Monday.",
    "you": "The sign-up screen is no longer part of the first booking.",
    "more": "People left when the app asked for an account first. The account is now offered after the booking.",
-   "when": "Mon 12 Jan"
+   "when": "Mon 12 Jan",
+   "project": "APP"
   }
  ],
  "checks": [
@@ -164,7 +169,8 @@
    "what": "The ticket and the meeting notes do not agree.",
    "you": "Ask before you draw the summary screen.",
    "more": "The ticket says prices include tax. The meeting notes say tax is added at the end.",
-   "when": "This week"
+   "when": "This week",
+   "project": "APP"
   }
  ],
  "later": [
@@ -174,7 +180,8 @@
    "what": "Planned after the first release.",
    "you": "Nothing to do now.",
    "more": "The team wants to see how many bookings are missed first.",
-   "when": "February"
+   "when": "February",
+   "project": "APP"
   }
  ],
  "sources": [
@@ -232,5 +239,15 @@
   "meeting": "Daily standup",
   "text": "Today I am picking the date picker for the booking form, so Priya can start building it.\n\nI will also draw the empty bookings screen that Jordan asked about, and I still need the test link from Priya.",
   "explain": "Say what you work on, then what you wait for."
- }
+ },
+ "projects": [
+  {
+   "key": "APP",
+   "name": "Booking app"
+  },
+  {
+   "key": "WEB",
+   "name": "Website"
+  }
+ ]
 }

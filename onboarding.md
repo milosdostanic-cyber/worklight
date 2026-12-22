@@ -63,9 +63,17 @@ For each tool that needs sign-in, run `claude mcp login <name>`, with the name f
 
 A tool added in this session may not load until a new session. If a tool is connected but this session cannot use it, ask the user to exit, start `claude` again and type `/worklight setup`. The saved answers stay, so do not ask them again.
 
-## 7. Ask what to read
+## 7. Pick the projects
 
-Ask in chat for: the Jira site URL and project keys, the folder where the user works (`workDir`), and the chat channels, Figma files and Confluence spaces to read. Only the sources the user names are ever read.
+One person can work on several projects at once. Do not ask them to type project keys. List the Jira projects and Confluence spaces their company account can see, put the ones where they have recent or assigned work first, and let them pick all they work on, with a multiple-choice question that allows several answers. If there are too many for one question, show a numbered list in the chat.
+
+Save `projects` (the Jira keys), `projectNames` (`{ "APP": "Booking app" }`), `sources.jiraProjects` and `sources.confluenceSpaces`. Set `ticketBase` to the Jira site plus `/browse/`. A project with only a Confluence space uses the space key.
+
+## 8. Ask what to read
+
+Ask in chat for: the folder where the user works (`workDir`), and the chat channels, Figma files and Confluence spaces to read. Only the sources the user names are ever read.
+
+With two or more projects, ask which project each channel, Figma file and repository belongs to. Save it as `repos[].project` and in `sourceProjects` (`{ "<link>": "APP" }`). Something shared by all projects has no entry.
 
 **Repositories.** Ask every role, designers too: which repositories do you work on? For each one take the GitHub link or the local folder. Ask who changes it, as a multiple-choice question: developers (recommended for app code), designers (for a design or prototype repository), or both. Save each one in `repos` as `{ "name", "url", "path", "changedBy" }`. Leave `url` or `path` empty if the user has none. Do not clone anything without being asked.
 
@@ -75,8 +83,8 @@ For Discord, set `chatTool` to `discord` and put the full `https://discord.com/c
 
 Ask if they want the desktop app buttons (macOS only). Explain that the buttons let the installed page open Terminal and run Claude Code on their Mac. Default is no.
 
-Set `claudePath` from `command -v claude`, `ticketBase` to the Jira site plus `/browse/`, and `projects` to the Jira keys.
+Set `claudePath` from `command -v claude`.
 
-## 8. Test and finish
+## 9. Test and finish
 
 Make one small read call to each required tool, and check the account as in **Company accounts only**. If all of them answer from the right account, set `"setupDone": true`, say what was saved and ask if the user wants the first brief now. If one fails, name it and what to do next, and leave `"setupDone": false`.

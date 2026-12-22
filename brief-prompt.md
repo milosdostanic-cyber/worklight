@@ -30,6 +30,15 @@ A source that fails goes into `sources` with `ok: false` and a short `note`.
 
 Read the page's `done` collection first. Do not list a finished task again. Keep the same `id` for a task you carry over.
 
+## Projects
+
+The user's projects are `projects` in the config, with names in `projectNames`. With two or more:
+
+- Write `projects` in `data.json`: `[{ "key": "APP", "name": "Booking app" }]`.
+- Give every item in `top`, `week`, `waiting`, `decisions`, `checks`, `later` and `strategy.items` a `project` key. Take it from the ticket key, else from `sourceProjects` or `repos[].project`. Leave it out when it belongs to all projects or you cannot tell.
+- The order and the limit of 4 cards in `top` are across all projects together.
+- In the standup text, name the project for each thing.
+
 ## 3. Order the work
 
 Never give a task or a step that asks the user to change something their role cannot change, see `SKILL.md`, **Who can change what**. Turn it into a step to ask the person who can.

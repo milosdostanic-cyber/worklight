@@ -48,13 +48,15 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-
 h1{font-size:26px;line-height:34px;font-weight:600;letter-spacing:-.022em}
 .sub{margin:0;color:var(--mut);font-size:14px}
 .ph{display:flex;flex-wrap:wrap;align-items:center;gap:0 36px;min-height:52px;border-bottom:1px solid var(--line)}
-.ph h1{font-size:22px;line-height:30px}
+.ph h1{flex:1 1 100%;padding-top:6px;font-size:22px;line-height:30px}
+#h-home h1{order:2;flex:0 0 auto;margin-left:auto;padding-top:0;font-size:14px;line-height:22px;font-weight:500;color:var(--mut)}
+#h-home h1 .ds{display:none}
 .tabs{flex:1 1 auto;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}
 .tab{position:relative;display:inline-flex;align-items:center;gap:9px;height:52px;font-size:15px;font-weight:600;color:var(--mut);transition:color .18s}
-.tab small{font-size:14px;font-weight:400;color:var(--mut)}
+.tab small{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 7px;border-radius:10px;background:var(--soft);font-size:12px;line-height:1;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.tab small:empty{display:none}.tab[aria-selected=true] small{background:var(--acc);color:var(--dark)}
 .tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:1px;background:var(--cta);transform:scaleX(0);transition:transform .3s var(--ease)}
 .tab:hover,.tab[aria-selected=true]{color:var(--ink)}.tab[aria-selected=true]::after{transform:none}
-.saved{margin-left:auto;font-size:13px;color:var(--mut)}
 .cols{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px}
 .cols>main,.cols>.main{flex:999 1 620px;min-width:0}
 .rail{flex:1 1 304px;min-width:0;display:flex;flex-direction:column;gap:12px}
@@ -86,6 +88,9 @@ h1{font-size:26px;line-height:34px;font-weight:600;letter-spacing:-.022em}
 .tg.main{gap:6px;color:#0d1424;background:var(--link);font-weight:600}
 .tg.role{border:1px dashed #4a5b7a;color:var(--mut);background:none}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
+/* project filter: shown only with two or more projects */
+.pf{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 10px}.pf button{height:32px;padding:0 14px;border-radius:16px;border:1px solid var(--line);font-size:13.5px;color:var(--mut)}.pf button:hover{color:var(--ink)}.pf button[aria-pressed="true"]{background:var(--soft);border-color:var(--edge);color:var(--ink);font-weight:600}
+.cd.pf-off,.wl li.pf-off{display:none}
 /* large card */
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px;color:var(--mut)}.meta .tags{margin-left:auto}
 .hd{display:flex;flex-direction:column;gap:12px}
@@ -161,7 +166,7 @@ dialog::backdrop{background:rgba(4,7,14,.8)}dialog[open]{animation:modal .32s va
 .toast{position:fixed;left:50%;bottom:24px;z-index:20;max-width:calc(100% - 32px);padding:12px 20px;border-radius:22px;background:#eef3fc;color:var(--dark);font-size:14px;font-weight:600;opacity:0;transform:translate(-50%,16px);transition:opacity .2s,transform .3s var(--ease);pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}@keyframes fade{from{opacity:0}}@keyframes modal{from{opacity:0;transform:translateY(16px) scale(.97)}}@keyframes lamp{from{transform:scale(.5);background:#22304a}}@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes spin{to{transform:rotate(360deg)}}
 @media (max-width:600px){.shots{gap:10px}.shot img{height:120px}.shots figure:only-child img{height:170px}.shots figcaption{align-items:flex-start}.shots .dot{margin-top:6px}.big{padding:24px 22px 26px;gap:26px}.task .ind,.stat{margin-left:0}.small{padding:16px 20px}.meta .tags{margin-left:0}.basis{margin-left:0;flex:1 1 100%}.steps span{flex:1 1 0;min-width:0}.xi{padding:24px 22px 28px}.hd h2{font-size:21px;line-height:29px}.ctx .acts{margin-left:-12px}.tip{display:none}}
-@media (max-width:760px){header.top{gap:8px;padding:10px 0}.logo{order:1;flex:1 1 0}.logo svg{width:100px;height:35px}.hr{order:2;flex:0 0 auto}#nav{order:3;flex:1 1 100%;justify-content:space-between}#nav a{padding:0 12px}#runbrief{width:44px;padding:0}#runbrief span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ph{min-height:44px;padding-top:4px}.ph h1{flex:1 1 100%;font-size:19px;line-height:26px}.tabs{flex-wrap:nowrap;gap:0 14px;overflow-x:auto;scrollbar-width:none}.tab{flex:none;height:42px;font-size:13.5px;gap:5px}.tab small{font-size:13px}.ph .sub{padding-bottom:8px}.saved{display:none}.wrap{padding:0 16px}#lb[open]{padding:68px 12px 16px}.ln{top:auto;bottom:16px}.ln.prev{left:16px}.ln.next{right:16px}.lbf{padding:0 56px}}
+@media (max-width:760px){header.top{gap:8px;padding:10px 0}.logo{order:1;flex:1 1 0}.logo svg{width:100px;height:35px}.hr{order:2;flex:0 0 auto}#nav{order:3;flex:1 1 100%;justify-content:space-between}#nav a{padding:0 12px}#runbrief{width:44px;padding:0}#runbrief span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ph{min-height:44px;padding-top:4px}.ph h1{font-size:19px;line-height:26px}.tabs{flex-wrap:nowrap;gap:0 14px;overflow-x:auto;scrollbar-width:none}.tab{flex:none;height:42px;font-size:13.5px;gap:5px}.ph .sub{padding-bottom:8px}#h-home h1 .dl{display:none}#h-home h1 .ds{display:inline}.wrap{padding:0 16px}#lb[open]{padding:68px 12px 16px}.ln{top:auto;bottom:16px}.ln.prev{left:16px}.ln.next{right:16px}.lbf{padding:0 56px}}
 @media (min-width:1000px) and (max-height:760px){.rb{padding:13px 18px}.wl{gap:9px}.wl p{font-size:12.5px;line-height:17px}.wl.aw{gap:6px}.rh{margin-bottom:8px}.nr{margin-top:8px}.h3{margin-bottom:8px}.src{line-height:18px}}
 @media (max-height:520px){.stick{position:static}.rail{position:static!important;max-height:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
@@ -203,6 +208,7 @@ dialog::backdrop{background:rgba(4,7,14,.8)}dialog[open]{animation:modal .32s va
 <nav class="seg" id="nav"></nav>
 <div class="hr"><button class="b" id="appbtn" hidden></button><button class="b" id="runbrief"></button><span id="runstate" class="runstate" role="status"></span></div>
 </header>
+<div class="pf" id="pf" role="group" aria-label="Project" hidden></div>
 <div class="ph" id="h-home" hidden></div><div class="ph" id="h-strategy" hidden></div><div class="ph" id="h-context" hidden></div><div class="ph" id="h-daily" hidden></div>
 </div></div>
 <div class="wrap page">
@@ -283,6 +289,8 @@ Evidence:
 ${s.evidence.map(x=>'- '+x.label+': '+x.url).join('\n')}
 
 ${RULES}`;
+// ---------- projects: a card without one belongs to all of them ----------
+const PJ=B.projects||[],pjName=k=>(PJ.find(p=>p.key===k)||{}).name||k,pjTag=x=>PJ.length>1&&x.project?`<span class="tg role">${e(pjName(x.project))}</span>`:'';
 // ---------- card stack: one card in focus, the rest small; a click swaps them ----------
 const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const focusCard=(box,id,quiet)=>{const el=[...box.children].find(c=>c.dataset.id===id),old=box.querySelector('.cd.on');if(!el||el===old)return;
@@ -294,7 +302,7 @@ const focusCard=(box,id,quiet)=>{const el=[...box.children].find(c=>c.dataset.id
  let y=el.offsetTop;[...box.children].forEach(c=>{const f=from.get(c),z=c===el?2:1;
   if(f.y!==y||f.h!==c.offsetHeight)c.animate([{height:f.h+'px',transform:`translateY(${f.y-y}px)`,zIndex:z,overflow:'hidden'},{height:c.offsetHeight+'px',transform:'none',zIndex:z,overflow:'hidden'}],{duration:440,easing:'cubic-bezier(.3,1,.3,1)'});y+=f.h+12});
  el.focus({preventScroll:true});showTop(box)};
-const stack=(id,cards)=>`<div class="stack" id="${id}">${cards.map((c,i)=>`<article class="cd in${i?'':' on'}" data-id="${e(c.id)}" data-n="${i}"${c.key?` data-key="${e(c.key)}"`:''} tabindex="-1"><div class="big">${c.big}</div><button class="small" data-open="${e(c.id)}" aria-label="${'Open'}: ${e(c.title)}">${c.small}<span class="chev">${I.up}</span></button></article>`).join('')}</div>`;
+const stack=(id,cards)=>`<div class="stack" id="${id}">${cards.map((c,i)=>`<article class="cd in${i?'':' on'}" data-pj="${e(c.project||'')}" data-id="${e(c.id)}" data-n="${i}"${c.key?` data-key="${e(c.key)}"`:''} tabindex="-1"><div class="big">${c.big}</div><button class="small" data-open="${e(c.id)}" aria-label="${'Open'}: ${e(c.title)}">${c.small}<span class="chev">${I.up}</span></button></article>`).join('')}</div>`;
 document.addEventListener('pointermove',ev=>{const c=ev.target.closest&&ev.target.closest('.cd');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',ev.clientX-r.left+'px');c.style.setProperty('--y',ev.clientY-r.top+'px')});
 // The header stays on top, so the page must know its height.
 const stuck=()=>$('stick').offsetHeight;
@@ -325,13 +333,13 @@ const more=t=>{const r=[];if(t.deliverable)r.push(`<p><b>${'Deliverable'}:</b> $
 const MAIN=`<span class="tg main"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="currentColor"/></svg>${'Main task'}</span>`;
 const task=(t,k)=>{const main=k==='t0'?MAIN:'',mine=!t.basis||t.basis.type==='assigned',[tc,tl]=TAGS[t.tag]||TAGS[mine?'To do':'Ask first'],key=B.iso+'-'+t.id,when=t.when||(t.basis&&t.basis.ref)||'';
  TASK[k]={id:t.id,title:t.title,key};CMD[k]='/worklight start '+t.id;CHK[k]='/worklight check '+t.id;
- return {id:t.id,key,title:t.title,big:`<div class="meta">${main}<span class="tg" style="--c:${tc}">${e(tl)}</span><span>${e(when)}</span>${tags(t.people)}</div>
+ return {id:t.id,key,project:t.project,title:t.title,big:`<div class="meta">${main}${pjTag(t)}<span class="tg" style="--c:${tc}">${e(tl)}</span><span>${e(when)}</span>${tags(t.people)}</div>
 <div class="hd task"><label class="chk"><input type="checkbox" data-done="${e(key)}" aria-label="${'Mark done'}: ${e(t.title)}">${I.tick}<h2><span class="st">${e(t.title)}</span></h2></label><p class="ind">${keys(t.why||t.detail)}</p>${t.confirm?`<p class="ind note${t.confirm.kind==='wait'?' wait':''}">${t.confirm.kind==='wait'?I.clock:I.warn}<span>${e(t.confirm.text)}</span></p>`:''}</div>
 <section class="task"><div class="ind"><h3 class="h3">${'Next steps'}</h3>${steps(t.next&&t.next.length?t.next:t.steps)}</div></section>
 ${shots(t,k+'-')?`<div class="task">${shots(t,k+'-')}</div>`:''}
 <p class="stat" data-stat hidden></p>
 <div class="task"><div class="ind acts">${tipb(`<button class="b cta" data-start="${k}">${I.play}<span class="lbl">${'Work on this ticket'}</span></button>`,TIPW)}${tipb(`<button class="b gh" data-check="${k}"><span class="lbl">${'Check if done'}</span></button>`,TIPC)}${xbtn(k,t.title,t.explain,more(t))}<span class="basis${mine?'':' no'}">${mine?'Assigned to you':'Not assigned'}${t.basis&&t.basis.ref?', '+e(t.basis.ref):''}</span></div></div>`,
- small:`<span class="dot" style="--c:${tc}"></span><span class="tt"><b><span class="st">${e(t.title)}</span></b><span>${e(when)}</span></span>${main}${tags(t.people)}`}};
+ small:`<span class="dot" style="--c:${tc}"></span><span class="tt"><b><span class="st">${e(t.title)}</span></b><span>${e(when)}</span></span>${main}${pjTag(t)}${tags(t.people)}`}};
 const now=new Date(),pad=n=>String(n).padStart(2,'0'),isToday=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`===B.iso,hm=pad(now.getHours())+':'+pad(now.getMinutes());
 const wd=(()=>{try{return new Date(B.iso+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short'})}catch(_){return ''}})();
 const M=B.meetings||[];
@@ -341,16 +349,16 @@ const noReply=M.filter(m=>m.noReply&&m.noReply.length).map(m=>`<div class="nr"><
 const notes=M.length===1&&!M[0].noReply&&M[0].note?`<div class="nr">${e(M[0].note)}</div>`:'';
 const tile=`<span class="tile" aria-hidden="true"><span>${e(wd)}</span><b>${+B.iso.slice(8)}</b></span>`;
 const calCard=`<section class="rb"><div class="rh"><h2 class="h3">${I.cal}${M.length===1?"Today's meeting":"Today's meetings"}</h2><a class="go" href="#daily">${'What to say'}${I.out}</a></div><div class="cal">${tile}${M.length===1?mrow(M[0]):`<div class="mt"><b>${M.length?M.length+' '+'meetings':'No meetings'}</b></div>`}</div>${M.length>1?`<div class="mts">${M.map(mrow).join('')}</div>`:''}${noReply}${notes}</section>`;
-const waitCard=(B.waiting||[]).length?`<section class="rb"><h2 class="h3">${'Waiting on others'}</h2><ul class="wl">${B.waiting.map((w,i)=>{let q='';if(w.explain){XP['q'+i]={title:w.what,parts:parts(w.explain),more:''};q=`<button class="qm" data-x="q${i}" aria-haspopup="dialog" aria-label="${'Explain'}: ${e(w.what)}">${I.help(16)}</button>`}return `<li><div class="r">${tag(w.who)}<span class="s">${'since'} ${e(w.since)}</span>${q}</div><p>${keys(w.what)}</p></li>`}).join('')}</ul></section>`:'';
+const waitCard=(B.waiting||[]).length?`<section class="rb"><h2 class="h3">${'Waiting on others'}</h2><ul class="wl">${B.waiting.map((w,i)=>{let q='';if(w.explain){XP['q'+i]={title:w.what,parts:parts(w.explain),more:''};q=`<button class="qm" data-x="q${i}" aria-haspopup="dialog" aria-label="${'Explain'}: ${e(w.what)}">${I.help(16)}</button>`}return `<li data-pj="${e(w.project||'')}"><div class="r">${tag(w.who)}<span class="s">${'since'} ${e(w.since)}</span>${q}</div><p>${keys(w.what)}</p></li>`}).join('')}</ul></section>`:'';
 const cards=(id,a,p)=>a.length?stack(id,a.map((t,i)=>task(t,p+i))):`<p class="empty">${'Nothing here today.'}</p>`;
-$('h-home').innerHTML=`<h1>${e(B.dateLabel.replace(/\s*\d{4}\.?$/,''))}</h1>${tabs('home',[['top','Do today',''],['week','This week',B.week.length]],`<span class="saved" id="dbstate" role="status"></span>`)}`;
+$('h-home').innerHTML=`<h1><span class="dl">${e(B.dateLabel.replace(/\s*\d{4}\.?$/,''))}</span><span class="ds">${e(B.dateShort||B.dateLabel)}</span></h1>${tabs('home',[['top','Do today',''],['week','This week',B.week.length]])}`;
 $('v-home').innerHTML=`<div class="cols"><div class="main"><div id="p-top" role="tabpanel" aria-labelledby="t-top">${cards('s-top',B.top,'t')}</div><div id="p-week" role="tabpanel" aria-labelledby="t-week">${cards('s-week',B.week,'w')}</div></div><aside class="rail">${calCard}${waitCard}</aside></div>`;
 // ---------- Strategy ----------
 const LAY=['Observed behaviour','Domain','User needs','Product strategy','Conceptual model','Interaction flow','Surface'];
 const ln=l=>l,PST={proposed:['Proposed','var(--acc)'],progress:['In progress','var(--warn)'],accepted:['Accepted','var(--good)'],declined:['Declined','#93a0b6']};
 const ST=B.strategy||{},SI=ST.items||[];
 const prop=(s,i)=>{const k='s'+i;TASK[k]={id:s.id,title:s.title,key:''};CMD[k]='/worklight start '+s.id;PROMPTS[k]=pStrat(s);
- return {id:s.id,title:s.title,big:`${s.layers.length?`<ol class="lay" aria-label="${'Layers of product design'}">${LAY.map((l,n)=>`<li class="${s.layers.includes(l)?'u':''}"><i style="animation-delay:${120+n*60}ms">${n+1}</i><span>${e(ln(l))}${s.layers.includes(l)?`<span class="sr">, ${'used here'}</span>`:''}</span></li>`).join('')}</ol>`:''}
+ return {id:s.id,project:s.project,title:s.title,big:`${pjTag(s)?`<p class="meta">${pjTag(s)}</p>`:''}${s.layers.length?`<ol class="lay" aria-label="${'Layers of product design'}">${LAY.map((l,n)=>`<li class="${s.layers.includes(l)?'u':''}"><i style="animation-delay:${120+n*60}ms">${n+1}</i><span>${e(ln(l))}${s.layers.includes(l)?`<span class="sr">, ${'used here'}</span>`:''}</span></li>`).join('')}</ol>`:''}
 <div class="sh"><div class="hd"><h2>${e(s.title)}</h2>${s.callout?`<p><b>${e(s.callout.title)}.</b> ${e(s.callout.text)}</p>`:''}</div><label class="sel"><span class="dot"></span><select data-pid="${e(s.id)}" aria-label="${'Status of'}: ${e(s.title)}">${Object.entries(PST).map(([v,[l]])=>`<option value="${v}">${l}</option>`).join('')}</select>${I.down}</label></div>
 <div class="two"><section><h3 class="h3">${'Next steps'}</h3>${steps(s.steps)}</section><section><h3 class="h3">${'Evidence, checked'} ${e(s.checked||String(B.dateShort||'').replace(/^\S+\s/,''))}</h3><ul class="ev">${s.evidence.map(x=>`<li>${link(x.url,x.label)}</li>`).join('')}</ul></section></div>
 ${shots(s,k+'-').replace('class="ind"','')}
@@ -360,7 +368,7 @@ $('h-strategy').innerHTML=`<h1>${e(ST.title||'Ideas to push forward')}</h1>`;
 $('v-strategy').innerHTML=`${SI.length?stack('s-strat',SI.map(prop)):`<p class="empty">${e(ST.intro||'No proposal today. The sources did not show anything strong enough.')}</p>`}<div id="older" class="stack" style="margin-top:12px"></div>`;
 // ---------- Context ----------
 const ctx=(id,a)=>(a||[]).length?stack(id,a.map((x,i)=>{const t=x.title||x.what,k=id+i,u=x.link||(x.url?{url:x.url,label:'page'}:null),when=x.when||x.date||'',xp=x.more?{what:x.what,why:x.more,you:x.you}:null;
- return {id:x.id||k,title:t,big:`${when||x.who?`<p class="meta"><b>${e(when)}</b><span>${e(x.who||'')}</span></p>`:''}<div class="hd"><h2>${e(t)}</h2>${x.title?`<p>${keys(x.what)}</p>`:''}</div>${x.you?`<div class="you"><h3>${HX.you}</h3><p>${keys(x.you)}</p></div>`:''}<div class="acts">${xbtn(k,t,xp)}${u?`<a class="b gh go" href="${e(url(u.url))}" target="_blank" rel="noopener">${'Open'} ${e(u.label)}${I.out}</a>`:''}</div>`,
+ return {id:x.id||k,project:x.project,title:t,big:`${when||x.who||pjTag(x)?`<p class="meta">${pjTag(x)}<b>${e(when)}</b><span>${e(x.who||'')}</span></p>`:''}<div class="hd"><h2>${e(t)}</h2>${x.title?`<p>${keys(x.what)}</p>`:''}</div>${x.you?`<div class="you"><h3>${HX.you}</h3><p>${keys(x.you)}</p></div>`:''}<div class="acts">${xbtn(k,t,xp)}${u?`<a class="b gh go" href="${e(url(u.url))}" target="_blank" rel="noopener">${'Open'} ${e(u.label)}${I.out}</a>`:''}</div>`,
  small:`<span class="tt"><b>${e(t)}</b>${x.you?`<span class="one">${e(x.you)}</span>`:''}</span><span class="dt">${e(when)}</span>`}})):`<p class="empty">${'Nothing here today.'}</p>`;
 const okS=(B.sources||[]).filter(s=>s.ok),offS=(B.sources||[]).filter(s=>!s.ok);
 $('h-context').innerHTML=`<h1>${'Context for today'}</h1>${tabs('ctx',[['dec','Decided recently',B.decisions.length],['chk','Check these',B.checks.length],['lat','Coming later',(B.later||[]).length]])}`;
@@ -374,7 +382,7 @@ $('v-daily').innerHTML=`<div class="cols"><div class="main"><article class="cd o
 $('dcopy').onclick=()=>clip(PAR.join('\n\n'),'Copied.');
 startTabs();
 // ---------- pages ----------
-const route=()=>{let v=(location.hash||'#home').slice(1);if(!NAV.some(n=>n[0]===v))v='home';NAV.forEach(([k])=>{$('v-'+k).hidden=$('h-'+k).hidden=k!==v;const n=$('nav-'+k);k===v?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')});scrollTo(0,0)};
+const route=()=>{let v=(location.hash||'#home').slice(1);if(!NAV.some(n=>n[0]===v))v='home';NAV.forEach(([k])=>{$('v-'+k).hidden=$('h-'+k).hidden=k!==v;const n=$('nav-'+k);k===v?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')});$('pf').hidden=PJ.length<2||v==='daily';scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 // ---------- dialogs ----------
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('[data-close]'))d.close()}));
@@ -387,14 +395,26 @@ const openV=k=>{const v=VIS[k];if(!v)return;SET=Object.values(VIS).filter(x=>x.g
 $('lbp').onclick=()=>stepV(-1);$('lbn').onclick=()=>stepV(1);
 // Escape closes any open window; left and right change the picture.
 document.addEventListener('keydown',ev=>{const d=document.querySelector('dialog[open]');if(!d)return;if(ev.key==='Escape'){ev.preventDefault();d.close()}else if(d.id==='lb'&&(ev.key==='ArrowLeft'||ev.key==='ArrowRight')){ev.preventDefault();stepV(ev.key==='ArrowRight'?1:-1)}});
+// ---------- project filter ----------
+let PF=mem.get('brief-project')||'';if(PJ.length<2||!PJ.some(p=>p.key===PF))PF='';
+const inPj=x=>!PF||!x.project||x.project===PF;
+const applyPj=()=>{document.querySelectorAll('[data-pj]').forEach(el=>el.classList.toggle('pf-off',!inPj({project:el.dataset.pj})));
+ $('pf').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===PF));
+ const wl=document.querySelector('.wl li[data-pj]');if(wl)wl.closest('section').hidden=!(B.waiting||[]).some(inPj);
+ [['week',B.week],['dec',B.decisions],['chk',B.checks],['lat',B.later||[]]].forEach(([k,a])=>{const n=$('n-'+k);if(n)n.textContent=a.filter(inPj).length});
+ document.querySelectorAll('.stack[id^="s-"]').forEach(box=>{const all=[...box.children],seen=all.filter(c=>!c.classList.contains('pf-off')).sort((a,b)=>a.dataset.n-b.dataset.n),on=box.querySelector('.cd.on');
+  if(seen.length&&(!on||on.classList.contains('pf-off')))focusCard(box,(seen.find(c=>!c.classList.contains('done'))||seen[0]).dataset.id,true);
+  let note=box.nextElementSibling;if(!note||!note.classList.contains('pf-none')){note=document.createElement('p');note.className='empty pf-none';note.textContent='Nothing for this project.';box.after(note)}note.hidden=!all.length||!!seen.length})};
+if(PJ.length>1){$('pf').innerHTML=[{key:'',name:'All projects'},...PJ].map(p=>`<button data-p="${e(p.key)}">${e(p.name||p.key)}</button>`).join('');
+ $('pf').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;PF=b.dataset.p;mem.set('brief-project',PF);applyPj();applyDone()})}
 // ---------- done state: shared db when available, this browser otherwise ----------
 let DONE={},DB=null,touched=false;
 const applyDone=()=>{document.querySelectorAll('.cd[data-key]').forEach(c=>{const d=DONE[c.dataset.key],done=!!(d&&d.done),st=c.querySelector('[data-stat]');c.classList.toggle('done',done);c.querySelector('[data-done]').checked=done;if(RUN[c.dataset.key])return;
   st.hidden=!d||(done&&d.by!=='check');if(!st.hidden){const tx=d.short||d.note||'';st.className='stat'+(done?' ok':'');st.innerHTML=`${done?I.ok:I.warn}<span><b>${done?'Done, checked by Claude.':'Claude checked: not done yet.'}</b> ${e(tx)}</span>`;st.title=d.note||''}});
- const ks=B.top.map(t=>B.iso+'-'+t.id),n=ks.filter(k=>DONE[k]&&DONE[k].done).length;$('n-top').textContent=`${n} of ${ks.length} done`;
- if(!touched)['s-top','s-week'].forEach(id=>{const b=$(id);if(!b)return;const f=[...b.children].sort((x,y)=>x.dataset.n-y.dataset.n).find(c=>!c.classList.contains('done'));if(f)focusCard(b,f.dataset.id,true)})};
+ const ks=B.top.filter(inPj).map(t=>B.iso+'-'+t.id),n=ks.filter(k=>DONE[k]&&DONE[k].done).length;$('n-top').textContent=`${n}/${ks.length}`;$('n-top').title=`${n} of ${ks.length} done`;
+ if(!touched)['s-top','s-week'].forEach(id=>{const b=$(id);if(!b)return;const f=[...b.children].sort((x,y)=>x.dataset.n-y.dataset.n).find(c=>!c.classList.contains('done')&&!c.classList.contains('pf-off'));if(f)focusCard(b,f.dataset.id,true)})};
 const RUN={};
-const loadLocal=()=>{try{DONE=JSON.parse(mem.get('brief-done')||'{}')||{}}catch(_){DONE={}}};loadLocal();applyDone();
+const loadLocal=()=>{try{DONE=JSON.parse(mem.get('brief-done')||'{}')||{}}catch(_){DONE={}}};loadLocal();applyPj();applyDone();
 document.addEventListener('change',async ev=>{const cb=ev.target.closest('[data-done]');if(!cb)return;touched=true;const k=cb.dataset.done,v=cb.checked?{key:k,done:true,by:'you',at:new Date().toISOString()}:null;if(v)DONE[k]=v;else delete DONE[k];applyDone();
  if(DB){try{v?await DB.doc('done/'+k).set(v):await DB.doc('done/'+k).delete()}catch(_){toast('Could not save. Try again.')}}else mem.set('brief-done',JSON.stringify(DONE))});
 // ---------- proposal statuses, and older proposals ----------
@@ -408,11 +428,11 @@ const applyProps=()=>{const cur=id=>(PROPS[id]&&PROPS[id].status)||((SI.find(s=>
 applyProps();
 document.addEventListener('change',async ev=>{const s=ev.target.closest('select[data-pid]');if(!s)return;const id=s.dataset.pid,it=SI.find(x=>x.id===id)||{},v={...(PROPS[id]||{id,title:it.title,layers:it.layers,date:B.iso}),id,status:s.value,by:'you',at:new Date().toISOString()};PROPS[id]=v;applyProps();
  if(DB){try{await DB.doc('proposals/'+id).set(v)}catch(_){toast('Could not save. Try again.')}}else mem.set('brief-props',JSON.stringify(PROPS))});
-(async()=>{const cl=window.claude,state=t=>{$('dbstate').textContent=t};let db=null;try{db=cl&&cl.use?await cl.use('db'):null}catch(_){}
- if(!db){state('Saved in this browser only');return}
- DB=db;const bad=()=>state('Saved status did not load');state('Loading saved status');const tm=setTimeout(bad,10000);
+(async()=>{const cl=window.claude;let db=null;try{db=cl&&cl.use?await cl.use('db'):null}catch(_){}
+ if(!db)return;
+ DB=db;const bad=()=>toast('Saved status did not load.');const tm=setTimeout(bad,10000);
  try{db.collection('proposals').onSnapshot(s=>{const m={};s.docs.forEach(d=>{const v=d.data();if(v)m[v.id||d.id]=v});PROPS=m;applyProps()},()=>{})}catch(_){}
- try{db.collection('done').onSnapshot(s=>{clearTimeout(tm);const m={};s.docs.forEach(d=>{const v=d.data();m[(v&&v.key)||d.id]=v});DONE=m;state('');applyDone()},()=>{clearTimeout(tm);bad()})}catch(_){clearTimeout(tm);bad()}})();
+ try{db.collection('done').onSnapshot(s=>{clearTimeout(tm);const m={};s.docs.forEach(d=>{const v=d.data();m[(v&&v.key)||d.id]=v});DONE=m;applyDone()},()=>{clearTimeout(tm);bad()})}catch(_){clearTimeout(tm);bad()}})();
 // ---------- desktop app: Start opens Claude Code in Terminal, Check and Refresh run it in the background ----------
 let DESK=null;
 const q=s=>"'"+String(s).replace(/'/g,"'\\''")+"'",safeId=s=>String(s||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,60);
