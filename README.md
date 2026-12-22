@@ -136,10 +136,10 @@ Claude opens Discord in your Chrome, in a new tab, and reads the channels you ch
 
 ## Install
 
-This repository is private for now, so you need access to it. With the GitHub CLI:
+Clone the repository into your Claude Code skills folder:
 
 ```bash
-gh repo clone milosdostanic-cyber/worklight ~/.claude/skills/worklight
+git clone https://github.com/milosdostanic-cyber/worklight.git ~/.claude/skills/worklight
 ```
 
 ## First run
@@ -199,3 +199,7 @@ This gives the page permission to run commands on your Mac. Leave it off if you 
 | `data.json needs work` | Ask Claude to fix the listed fields and build again. |
 | The page says "Saved in this browser only" | The page could not use its database. Ticks stay in that browser. |
 | The desktop buttons only copy | Install the page as an app, or your organization does not allow it. |
+
+## License
+
+[MIT](LICENSE)
