@@ -191,6 +191,7 @@ Claude opens Discord in your Chrome, in a new tab, and reads the channels you ch
 | `/worklight list` | Shows today's task ids |
 | `/worklight start <id>` | Reads the sources for one task, asks you a few questions, then does the work |
 | `/worklight check <id>` | Checks your tools to see if the task is done |
+| `/worklight done <id>` | Reports finished work, so that one card updates on the open page |
 | `/worklight setup` | Changes your role, tools or sources |
 | `/worklight demo` | Shows the page with made-up data |
 
